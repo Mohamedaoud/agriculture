@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Contrôleur de moteur</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta http-equiv="refresh" content="300">
+</head>
+<body>
+  <meta http-equiv="refresh" content="300">
+  <h1>Contrôleur de moteur</h1>
+<form action="control.php" method="post">
+    <label for="ph">pH</label>
+    <input type="number" name="ph" id="ph">
+    <label for="niveau">Niveau d'eau</label>
+    <input type="number" name="niveau" id="niveau" >
+    <label for="seuil">Seuil</label>
+    <input type="number" name="seuil" id="seuil">
+    <input type="submit" value="Envoyer">
+  </form>
+  <p>État du moteur :
+    <span id="etat">
+      <input type="button" value="On" onclick="activer()">
+      <input type="button" value="Off" onclick="desactiver()">
+    </span>
+  </p>
+  <canvas id="ph-chart" width="400" height="200"></canvas>
+  <canvas id="niveau-chart" width="400" height="200"></canvas>
+
+  <script>
+    // Récupérer les éléments du formulaire
+    var form = document.querySelector('form');
+    var phInput = document.getElementById('ph');
+    var niveauInput = document.getElementById('niveau');
+
+    // Tableaux de données pour les graphiques
+    var phData = [];
+    var niveauData = [];
+
+    // Graphique pH
+    var phChart = new Chart('ph-chart', {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [{
+          label: 'pH',
+          data: phData,
+          backgroundColor: 'rgba(75, 192, 192, 0.2)',
+          borderColor: 'rgba(75, 192, 192, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+    // Graphique niveau d'eau
+    var niveauChart = new Chart('niveau-chart', {
+      type: 'line',
+      data: {
+        labels: [],
+        datasets: [{
+          label: 'Niveau d\'eau',
+          data: niveauData,
+          backgroundColor: 'rgba(192, 75, 192, 0.2)',
+          borderColor: 'rgba(192, 75, 192, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+    // Écouter l'événement de soumission du formulaire
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Empêcher l'envoi du formulaire
+
+      // Récupérer les valeurs des champs pH et niveau d'eau
+      var phValue = parseFloat(phInput.value);
+      var niveauValue = parseFloat(niveauInput.value);
+
+      // Ajouter les nouvelles valeurs aux tableaux de données
+      phData.push(phValue);
+      niveauData.push(niveauValue);
+
+      // Ajouter un libellé pour chaque nouvelle valeur
+      var instant = 'Instant ' + (phData.length);
+      phChart.data.labels.push(instant);
+      niveauChart.data.labels.push(instant);
+
+
+
+
+
+
+
+
+
+
+      // Mettre à jour les graphiques Chart.js avec les nouvelles données
+      phChart.update();
+      niveauChart.update();
+
+      // Réinitialiser les champs du formulaire
+      phInput.value = '';
+      niveauInput.value = '';
+    });
+  </script>
+</body>
+</html>
